@@ -29,8 +29,8 @@ NETEASE_HEADERS = {
 DEFAULT_TIMEOUT = 10
 COVER_TIMEOUT = 8
 
-# LRC 时间轴正则：匹配 [mm:ss] 或 [mm:ss.xx] 或 [mm:ss.xxx]
-_LRC_TIME_TAG = re.compile(r"\[\d{1,2}:\d{2}(?:\.\d{2,3})?\]")
+# LRC 时间轴正则：匹配 [mm:ss] 或 [mm:ss.x] 或 [mm:ss.xx] 或 [mm:ss.xxx]
+_LRC_TIME_TAG = re.compile(r"\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]")
 
 # Meting API 实例列表（按稳定性排序）
 METING_BASES = [
@@ -446,8 +446,8 @@ def sanitize_filename(name: str) -> str:
     if not name:
         return "unknown"
     
-    # 仅保留安全字符
-    safe_name = re.sub(r'[^a-zA-Z0-9._\-\s]', '', name)
+    # 保留中文字符、字母、数字和常用符号，移除非系统安全的字符
+    safe_name = re.sub(r'[<>:"/\\|?*]', '', name)
     
     # 限制长度
     return safe_name[:200] or "unknown"
