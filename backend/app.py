@@ -276,7 +276,7 @@ def api_lyrics_download():
     for item in items:
         name = (item.get("name") or "").strip()
         artist = (item.get("artist") or "").strip()
-        track_id = item.get("trackId").strip()
+        track_id = (item.get("trackId") or "").strip()
         keyword = f"{name} {artist}".strip() if artist else name
         
         # 验证歌名

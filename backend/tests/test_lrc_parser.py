@@ -49,20 +49,25 @@ class TestParseLrc:
 
     def test_timestamp_formats(self):
         """测试不同时间格式"""
-        # [mm:ss.xx] 格式
-        lrc1 = "[01:30.50]歌词1"
+        # [mm:ss.x] 格式（一位毫秒）
+        lrc1 = "[01:30.5]歌词1"
         result1 = parse_lrc(lrc1)
         assert result1[0]["time"] == 90.5
 
-        # [mm:ss] 格式（无毫秒）
-        lrc2 = "[01:30]歌词2"
+        # [mm:ss.xx] 格式（两位毫秒）
+        lrc2 = "[01:30.50]歌词2"
         result2 = parse_lrc(lrc2)
-        assert result2[0]["time"] == 90.0
+        assert result2[0]["time"] == 90.5
+
+        # [mm:ss] 格式（无毫秒）
+        lrc3 = "[01:30]歌词3"
+        result3 = parse_lrc(lrc3)
+        assert result3[0]["time"] == 90.0
 
         # [mm:ss.xxx] 格式（三位毫秒）
-        lrc3 = "[01:30.500]歌词3"
-        result3 = parse_lrc(lrc3)
-        assert result3[0]["time"] == 90.5
+        lrc4 = "[01:30.500]歌词4"
+        result4 = parse_lrc(lrc4)
+        assert result4[0]["time"] == 90.5
 
     def test_metadata_lines_ignored(self):
         """测试元数据行被忽略"""

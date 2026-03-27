@@ -197,6 +197,11 @@
     // 重置歌词
     lyricPlaceholder.classList.remove('hidden');
     lyricLines = [];
+    lyricLinesEl.innerHTML = '';
+    var lyricScroll = document.getElementById('lyric-scroll');
+    if (lyricScroll) {
+        lyricScroll.scrollTop = 0;
+    }
     
     // 加载音频
     audio.src = API + '/audio/' + encodeURIComponent(track.filename);
