@@ -11,7 +11,7 @@ def parse_lrc(lrc_text: str) -> List[Dict[str, Any]]:
         return []
     lines = []
     # 单行可能含多个时间标签，如 [00:12.00][00:45.00] 歌词
-    time_tag = re.compile(r"\[(\d{1,2}):(\d{2})(?:\.(\d{2,3}))?\]")
+    time_tag = re.compile(r"\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]")
     for raw in lrc_text.strip().splitlines():
         raw = raw.strip()
         if not raw:
@@ -23,7 +23,9 @@ def parse_lrc(lrc_text: str) -> List[Dict[str, Any]]:
             if not m:
                 break
             minu, sec, cent = m.group(1), m.group(2), m.group(3) or "0"
-            if len(cent) == 2:
+            if len(cent) == 1:
+                cent = cent + "00"
+            elif len(cent) == 2:
                 cent = cent + "0"
             elif len(cent) > 3:
                 cent = cent[:3]

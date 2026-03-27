@@ -197,6 +197,15 @@
     // 重置歌词
     lyricPlaceholder.classList.remove('hidden');
     lyricLines = [];
+    // 清除所有高亮行并重置滚动位置
+    lyricLinesEl.querySelectorAll('.lyric-line').forEach(function(el) {
+      el.classList.remove('active');
+    });
+    // 重置滚动位置到顶部
+    var lyricScroll = document.getElementById('lyric-scroll');
+    if (lyricScroll) {
+      lyricScroll.scrollTo(0, 0);
+    }
     
     // 加载音频
     audio.src = API + '/audio/' + encodeURIComponent(track.filename);
@@ -520,7 +529,13 @@
         headers: { 'Content-Type': 'application/json' }, 
         body: JSON.stringify({ items: items, returnContent: true }) 
       })
-        .then(function (r) { return r.json(); })
+        .then(function (r) { 
+          // 检查HTTP状态码
+          if (!r.ok) {
+            throw new Error('HTTP错误: ' + r.status);
+          }
+          return r.json(); 
+        })
         .then(async function (data) {
           var results = data.results || [];
           var ok = results.filter(function (r) { return r.success; }).length;
@@ -551,6 +566,7 @@
           }, 1500);
         })
         .catch(function (err) { 
+          console.error('批量下载失败:', err);
           showToast('请求失败: ' + (err.message || '网络错误'));
           modalConfirm.disabled = false;
           modalConfirm.innerHTML = '重试';

@@ -446,8 +446,8 @@ def sanitize_filename(name: str) -> str:
     if not name:
         return "unknown"
     
-    # 仅保留安全字符
-    safe_name = re.sub(r'[^a-zA-Z0-9._\-\s]', '', name)
+    # 仅保留安全字符（包括中文字符）
+    safe_name = re.sub(r'[<>:"/\\|?*]', '', name)
     
     # 限制长度
     return safe_name[:200] or "unknown"
